@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día de las Madres - Un Regalo Especial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0, #e1bee7);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .floating-heart {
+            color: #e91e63;
+            font-size: 24px;
+        }
+        
+        .floating-flower {
+            color: #9c27b0;
+            font-size: 30px;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        /* Header Styles */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+            animation: pulse 4s infinite alternate;
+            z-index: -1;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+        }
+        
+        .header h1 {
+            font-size: 50px;
+            color: #880e4f;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-family: 'Dancing Script', cursive;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 24px;
+            color: #ad1457;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+            display: block;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+        
+        .header-image:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Carousel Styles */
+        .carousel-section {
+            margin: 40px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #880e4f;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #880e4f, transparent);
+            border-radius: 3px;
+        }
+        
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+        
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .carousel-slide:hover img {
+            transform: scale(1.05);
+        }
+        
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 20px;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .carousel-slide:hover .carousel-caption {
+            transform: translateY(0);
+        }
+        
+        .carousel-nav {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .carousel-dot.active {
+            background-color: #fff;
+            transform: scale(1.2);
+        }
+        
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.7);
+            color: #880e4f;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            z-index: 10;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .carousel-arrow:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .carousel-arrow.prev {
+            left: 10px;
+        }
+        
+        .carousel-arrow.next {
+            right: 10px;
+        }
+        
+        /* 3D Cards Styles */
+        .cards-section {
+            margin: 40px 0;
+        }
+        
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .card-3d {
+            width: 200px;
+            height: 250px;
+            perspective: 1000px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .card-3d:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-front {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .card-back {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transform: rotateY(180deg);
+            text-align: center;
+        }
+        
+        .card-icon {
+            font-size: 40px;
+            color: #880e4f;
+            margin-bottom: 15px;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #880e4f;
+            margin-bottom: 10px;
+        }
+        
+        .card-text {
+            font-size: 16px;
+            color: #ad1457;
+            text-align: center;
+        }
+        
+        .card-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card-front:hover .card-image {
+            transform: scale(1.1);
+        }
+        
+        /* Interactive Messages Section */
+        .messages-section {
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .message-item {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .message-item:hover::before {
+            left: 100%;
+        }
+        
+        .message-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #880e4f;
+            margin-bottom: 5px;
+        }
+        
+        .message-text {
+            font-size: 14px;
+            color: #ad1457;
+            display: none;
+        }
+        
+        .message-item.active .message-text {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Music Player Section */
+        .music-section {
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .music-player {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .music-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .control-btn {
+            background: none;
+            border: none;
+            color: #880e4f;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 10px;
+            border-radius: 50%;
+        }
+        
+        .control-btn:hover {
+            background: rgba(136, 14, 79, 0.1);
+            transform: scale(1.1);
+        }
+        
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: #880e4f;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 24px;
+        }
+        
+        .play-btn:hover {
+            background: #ad1457;
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 3px;
+            margin: 15px 0;
+            cursor: pointer;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: #880e4f;
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #880e4f;
+        }
+        
+        .volume-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .volume-slider {
+            width: 100px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+        }
+        
+        .upload-section {
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px dashed rgba(136, 14, 79, 0.5);
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-section:hover {
+            border-color: #880e4f;
+            background: rgba(136, 14, 79, 0.05);
+        }
+        
+        .upload-btn {
+            background: #880e4f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .upload-btn:hover {
+            background: #ad1457;
+            transform: translateY(-2px);
+        }
+        
+        .song-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #880e4f;
+            margin: 10px 0;
+        }
+        
+        /* Footer Styles */
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+            animation: pulse 4s infinite alternate;
+            z-index: -1;
+        }
+        
+        .footer h2 {
+            font-size: 28px;
+            color: #880e4f;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer p {
+            font-size: 18px;
+            color: #ad1457;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .gift-button {
+            background-color: #880e4f;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .gift-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .gift-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .gift-button:hover {
+            background-color: #ad1457;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gift-button i {
+            margin-right: 8px;
+            vertical-align: middle;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .gift-button span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 90%;
+            width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #880e4f;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+        
+        .modal-title {
+            font-size: 32px;
+            color: #880e4f;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .modal-content {
+            margin-bottom: 25px;
+        }
+        
+        .modal-message {
+            font-size: 20px;
+            color: #ad1457;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        
+        .modal-image {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 15px;
+            margin: 0 auto 20px;
+            display: block;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .modal-button {
+            background-color: #880e4f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .modal-button:hover {
+            background-color: #ad1457;
+            transform: translateY(-2px);
+        }
+        
+        .gift-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.7);
+            font-size: 20px;
+            animation: float-up 4s linear infinite;
+        }
+        
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear forwards;
+        }
+        
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 40px;
+            }
+            
+            .header p {
+                font-size: 20px;
+            }
+            
+            .carousel-container {
+                height: 250px;
+            }
+            
+            .card-3d {
+                width: 150px;
+                height: 200px;
+            }
+            
+            .card-title {
+                font-size: 18px;
+            }
+            
+            .card-text {
+                font-size: 14px;
+            }
+            
+            .modal {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .modal-title {
+                font-size: 26px;
+            }
+            
+            .modal-message {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation" id="bgAnimation"></div>
+    
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>Feliz Día de las Madres</h1>
+            <p>Un regalo especial para la mujer más importante de mi vida</p>
+            <img src="https://sfile.chatglm.cn/images-ppt/e67398c32e1b.jpg" alt="Flores para el Día de las Madres" class="header-image">
+        </header>
+        
+        <!-- Carousel Section -->
+        <section class="carousel-section">
+            <h2 class="section-title">Nuestros Momentos Especiales</h2>
+            <div class="carousel-container">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <img src="https://sfile.chatglm.cn/images-ppt/123351b10693.jpeg" alt="Madre e hijo">
+                        <div class="carousel-caption">Un abrazo que dice más que mil palabras</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://sfile.chatglm.cn/images-ppt/8c932ab28eca.jpeg" alt="Familia feliz">
+                        <div class="carousel-caption">La felicidad de estar juntos</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://sfile.chatglm.cn/images-ppt/5ae511b31ca8.jpg" alt="Madre con su hijo">
+                        <div class="carousel-caption">Siempre me has apoyado en todo</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://sfile.chatglm.cn/images-ppt/e9882d82a1c4.jpg" alt="Momentos familiares">
+                        <div class="carousel-caption">Recuerdos que atesoraré para siempre</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://sfile.chatglm.cn/images-ppt/f1613d701e50.jpeg" alt="Abuela con sus nietos">
+                        <div class="carousel-caption">El amor que trasciende generaciones</div>
+                    </div>
+                </div>
+                <button class="carousel-arrow prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-arrow next"><i class="fas fa-chevron-right"></i></button>
+                <div class="carousel-nav">
+                    <span class="carousel-dot active"></span>
+                    <span class="carousel-dot"></span>
+                    <span class="carousel-dot"></span>
+                    <span class="carousel-dot"></span>
+                    <span class="carousel-dot"></span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 3D Cards Section -->
+        <section class="cards-section">
+            <h2 class="section-title">Razones por las que te Amo</h2>
+            <div class="cards-container">
+                <div class="card-3d">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <i class="fas fa-heart card-icon"></i>
+                            <h3 class="card-title">Amor Incondicional</h3>
+                            <img src="https://sfile.chatglm.cn/images-ppt/e28814270a95.jpg" alt="Corazón de flores" class="card-image">
+                        </div>
+                        <div class="card-back">
+                            <p class="card-text">Tu amor ha sido la luz que ha guiado mi camino. Gracias por tu apoyo incondicional en cada paso de mi vida.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-3d">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <i class="fas fa-star card-icon"></i>
+                            <h3 class="card-title">Inspiración</h3>
+                            <img src="https://sfile.chatglm.cn/images-ppt/f5bb6393c539.jpg" alt="Corazones de papel" class="card-image">
+                        </div>
+                        <div class="card-back">
+                            <p class="card-text">Eres mi mayor inspiración. Tu fortaleza y sabiduría me han enseñado a ser una mejor persona cada día.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-3d">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <i class="fas fa-home card-icon"></i>
+                            <h3 class="card-title">Hogar</h3>
+                            <img src="https://sfile.chatglm.cn/images-ppt/5cd913f71647.jpg" alt="Tarjeta floral" class="card-image">
+                        </div>
+                        <div class="card-back">
+                            <p class="card-text">Contigo siempre me he sentido en casa. Has creado un espacio lleno de amor, calidez y seguridad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Interactive Messages Section -->
+        <section class="messages-section">
+            <h2 class="section-title">Mensajes del Corazón</h2>
+            <div class="message-container">
+                <div class="message-item">
+                    <h3 class="message-title">Gracias por todo lo que haces</h3>
+                    <p class="message-text">Agradezco cada sacrificio que has hecho por mí. Tu dedicación y amor incondicional son el motor de mi vida.</p>
+                </div>
+                <div class="message-item">
+                    <h3 class="message-title">Eres mi superheroína</h3>
+                    <p class="message-text">No necesitas capa para ser mi superheroína. Tu fuerza, valentía y amor te convierten en la persona más admirable del mundo.</p>
+                </div>
+                <div class="message-item">
+                    <h3 class="message-title">Tu sonrisa ilumina mi día</h3>
+                    <p class="message-text">Cada vez que sonríes, el mundo se ilumina. Tu alegría es contagiosa y llena mi vida de felicidad.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Music Player Section -->
+        <section class="music-section">
+            <h2 class="section-title">Nuestra Canción Especial</h2>
+            <div class="music-player">
+                <div class="song-title" id="songTitle">Selecciona una canción para tu mamá</div>
+                
+                <div class="music-controls">
+                    <button class="control-btn" id="prevBtn"><i class="fas fa-step-backward"></i></button>
+                    <button class="control-btn play-btn" id="playBtn"><i class="fas fa-play" id="playIcon"></i></button>
+                    <button class="control-btn" id="nextBtn"><i class="fas fa-step-forward"></i></button>
+                </div>
+                
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                
+                <div class="time-display">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+                
+                <div class="volume-container">
+                    <i class="fas fa-volume-up"></i>
+                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+                </div>
+                
+                <div class="upload-section">
+                    <i class="fas fa-music fa-2x" style="color: #880e4f; margin-bottom: 10px;"></i>
+                    <p style="color: #880e4f; margin-bottom: 10px;">Sube una canción especial para tu mamá</p>
+                    <input type="file" id="audioFile" accept="audio/*" style="display: none;">
+                    <button class="upload-btn" id="uploadBtn">Subir canción especial</button>
+                </div>
+                
+                <audio id="audioPlayer"></audio>
+            </div>
+        </section>
+        
+        <!-- Footer Section -->
+        <footer class="footer">
+            <h2>¡Gracias por todo, mamá!</h2>
+            <p>Este es solo un pequeño detalle para mostrarte lo mucho que te quiero y aprecio.</p>
+            <button class="gift-button">
+                <i class="fas fa-gift"></i>
+                <span>Abrir tu Regalo Especial</span>
+            </button>
+        </footer>
+    </div>
+    
+    <!-- Modal -->
+    <div class="modal-overlay" id="giftModal">
+        <div class="modal">
+            <button class="modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="gift-animation" id="giftAnimation"></div>
+            <h3 class="modal-title">¡Feliz Día de las Madres!</h3>
+            <div class="modal-content">
+                <img src="https://sfile.chatglm.cn/images-ppt/e28814270a95.jpg" alt="Regalo especial" class="modal-image">
+                <p class="modal-message">
+                    Este regalo virtual es solo una pequeña muestra de todo mi amor y aprecio por ti. 
+                    Eres la mejor madre del mundo y estoy infinitamente agradecido por todo lo que haces.
+                    ¡Te quiero mucho!
+                </p>
+            </div>
+            <button class="modal-button" id="acceptGift">Gracias, te quiero mucho</button>
+        </div>
+    </div>
+
+    <script>
+        // Create animated background elements
+        function createBackgroundElements() {
+            const bgAnimation = document.getElementById('bgAnimation');
+            const elements = ['fa-heart', 'fa-spa', 'fa-seedling'];
+            
+            for (let i = 0; i < 15; i++) {
+                const element = document.createElement('i');
+                element.classList.add('fas', 'floating-element');
+                
+                if (i % 2 === 0) {
+                    element.classList.add('floating-heart');
+                    element.classList.add('fa-heart');
+                } else {
+                    element.classList.add('floating-flower');
+                    const randomElement = elements[Math.floor(Math.random() * elements.length)];
+                    element.classList.add(randomElement);
+                }
+                
+                element.style.left = `${Math.random() * 100}%`;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.animationDelay = `${Math.random() * 15}s`;
+                element.style.animationDuration = `${15 + Math.random() * 15}s`;
+                
+                bgAnimation.appendChild(element);
+            }
+        }
+        
+        // Initialize background
+        createBackgroundElements();
+        
+        // Carousel functionality
+        const track = document.querySelector('.carousel-track');
+        const slides = Array.from(track.children);
+        const nextButton = document.querySelector('.carousel-arrow.next');
+        const prevButton = document.querySelector('.carousel-arrow.prev');
+        const dotsNav = document.querySelector('.carousel-nav');
+        const dots = Array.from(dotsNav.children);
+        
+        let currentSlide = 0;
+        let autoplayInterval;
+        
+        // Function to update the slide position
+        const updateSlidePosition = () => {
+            const slideWidth = slides[0].getBoundingClientRect().width;
+            track.style.transform = `translateX(-${currentSlide * slideWidth}px)`;
+            
+            // Update dots
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        };
+        
+        // Function to move to the next slide
+        const moveToNextSlide = () => {
+            if (currentSlide === slides.length - 1) {
+                currentSlide = 0;
+            } else {
+                currentSlide++;
+            }
+            updateSlidePosition();
+        };
+        
+        // Function to move to the previous slide
+        const moveToPrevSlide = () => {
+            if (currentSlide === 0) {
+                currentSlide = slides.length - 1;
+            } else {
+                currentSlide--;
+            }
+            updateSlidePosition();
+        };
+        
+        // Function to start autoplay
+        const startAutoplay = () => {
+            autoplayInterval = setInterval(moveToNextSlide, 3000);
+        };
+        
+        // Function to stop autoplay
+        const stopAutoplay = () => {
+            clearInterval(autoplayInterval);
+        };
+        
+        // Event listeners for carousel arrows
+        nextButton.addEventListener('click', () => {
+            stopAutoplay();
+            moveToNextSlide();
+            startAutoplay();
+        });
+        
+        prevButton.addEventListener('click', () => {
+            stopAutoplay();
+            moveToPrevSlide();
+            startAutoplay();
+        });
+        
+        // Event listeners for dots
+        dotsNav.addEventListener('click', (e) => {
+            const targetDot = e.target.closest('.carousel-dot');
+            if (!targetDot) return;
+            
+            stopAutoplay();
+            currentSlide = dots.findIndex(dot => dot === targetDot);
+            updateSlidePosition();
+            startAutoplay();
+        });
+        
+        // Start autoplay when page loads
+        startAutoplay();
+        
+        // Pause autoplay when mouse is over the carousel
+        const carouselContainer = document.querySelector('.carousel-container');
+        carouselContainer.addEventListener('mouseenter', stopAutoplay);
+        carouselContainer.addEventListener('mouseleave', startAutoplay);
+        
+        // 3D Cards functionality
+        const cards = document.querySelectorAll('.card-3d');
+        
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateY = (x - centerX) / 10;
+                const rotateX = (centerY - y) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+        
+        // Interactive Messages functionality
+        const messageItems = document.querySelectorAll('.message-item');
+        
+        messageItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Toggle active class
+                item.classList.toggle('active');
+                
+                // Create ripple effect
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+                ripple.style.width = ripple.style.height = '40px';
+                ripple.style.transform = 'translate(-50%, -50%)';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                
+                const rect = item.getBoundingClientRect();
+                ripple.style.left = `${event.clientX - rect.left}px`;
+                ripple.style.top = `${event.clientY - rect.top}px`;
+                
+                item.appendChild(ripple);
+                
+                // Remove ripple after animation completes
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+        
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    width: 200px;
+                    height: 200px;
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Music Player functionality
+        const audioPlayer = document.getElementById('audioPlayer');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressContainer = document.getElementById('progressContainer');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const audioFile = document.getElementById('audioFile');
+        const songTitle = document.getElementById('songTitle');
+        
+        // Set initial volume
+        audioPlayer.volume = 0.7;
+        
+        // Play/Pause functionality
+        playBtn.addEventListener('click', () => {
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                playIcon.classList.remove('fa-play');
+                playIcon.classList.add('fa-pause');
+            } else {
+                audioPlayer.pause();
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+            }
+        });
+        
+        // Update progress bar
+        audioPlayer.addEventListener('timeupdate', () => {
+            const currentTime = audioPlayer.currentTime;
+            const duration = audioPlayer.duration;
+            
+            // Update progress bar width
+            const progressPercent = (currentTime / duration) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+            
+            // Update time display
+            currentTimeEl.textContent = formatTime(currentTime);
+            if (duration) {
+                durationEl.textContent = formatTime(duration);
+            }
+        });
+        
+        // Set progress bar on click
+        progressContainer.addEventListener('click', (e) => {
+            const width = progressContainer.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audioPlayer.duration;
+            
+            audioPlayer.currentTime = (clickX / width) * duration;
+        });
+        
+        // Volume control
+        volumeSlider.addEventListener('input', () => {
+            audioPlayer.volume = volumeSlider.value / 100;
+        });
+        
+        // File upload
+        uploadBtn.addEventListener('click', () => {
+            audioFile.click();
+        });
+        
+        audioFile.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const fileURL = URL.createObjectURL(file);
+                audioPlayer.src = fileURL;
+                songTitle.textContent = file.name.replace(/\.[^/.]+$/, ""); // Remove file extension
+                
+                // Auto-play when a new file is loaded
+                audioPlayer.play();
+                playIcon.classList.remove('fa-play');
+                playIcon.classList.add('fa-pause');
+            }
+        });
+        
+        // Format time from seconds to MM:SS
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const remainingSeconds = Math.floor(seconds % 60);
+            return `${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`;
+        }
+        
+        // Modal functionality
+        const giftButton = document.querySelector('.gift-button');
+        const modalOverlay = document.getElementById('giftModal');
+        const closeModal = document.getElementById('closeModal');
+        const acceptGift = document.getElementById('acceptGift');
+        const giftAnimation = document.getElementById('giftAnimation');
+        
+        // Open modal when gift button is clicked
+        giftButton.addEventListener('click', () => {
+            modalOverlay.classList.add('active');
+            createFloatingHearts();
+            createConfetti(document.body);
+        });
+        
+        // Close modal when close button or accept button is clicked
+        closeModal.addEventListener('click', () => {
+            modalOverlay.classList.remove('active');
+            clearFloatingHearts();
+        });
+        
+        acceptGift.addEventListener('click', () => {
+            modalOverlay.classList.remove('active');
+            clearFloatingHearts();
+        });
+        
+        // Close modal when clicking outside the modal
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+                clearFloatingHearts();
+            }
+        });
+        
+        // Create floating hearts animation
+        function createFloatingHearts() {
+            clearFloatingHearts();
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.animationDuration = `${3 + Math.random() * 3}s`;
+                    heart.style.fontSize = `${15 + Math.random() * 20}px`;
+                    giftAnimation.appendChild(heart);
+                    
+                    // Remove heart after animation completes
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 6000);
+                }, i * 300);
+            }
+        }
+        
+        // Clear floating hearts
+        function clearFloatingHearts() {
+            giftAnimation.innerHTML = '';
+        }
+        
+        // Create confetti effect
+        function createConfetti(container) {
+            const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confettiPiece = document.createElement('div');
+                    confettiPiece.classList.add('confetti');
+                    confettiPiece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confettiPiece.style.left = `${Math.random() * 100}%`;
+                    confettiPiece.style.top = `-10px`;
+                    confettiPiece.style.width = `${Math.random() * 10 + 5}px`;
+                    confettiPiece.style.height = confettiPiece.style.width;
+                    confettiPiece.style.opacity = Math.random() * 0.8 + 0.2;
+                    confettiPiece.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    
+                    container.appendChild(confettiPiece);
+                    
+                    // Remove confetti after animation completes
+                    setTimeout(() => {
+                        confettiPiece.remove();
+                    }, 3000);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
